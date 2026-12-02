@@ -35,7 +35,15 @@ def send_email(success, service_name, doctype, email_field, error_status=None):
 <p>Error message: {error_status}</p>
 <p>Please contact your system manager for more information.</p>"""
 
-	frappe.sendmail(recipients=recipients, subject=subject, message=message)
+	try:
+		frappe.sendmail(recipients=recipients, subject=subject, message=message)
+	except Exception:
+		# Backup delivery must not be reported as failed just because email is
+		# unavailable or misconfigured. Keep the notification failure visible.
+		frappe.log_error(
+			title=f"{service_name}: backup notification email failed",
+			message=frappe.get_traceback(),
+		)
 
 
 def get_recipients(doctype, email_field):

@@ -108,7 +108,7 @@ def get_google_drive_object():
 
 	google_drive = oauth_obj.get_google_service_object(
 		account.get_access_token(),
-		account.get_password(fieldname="indexing_refresh_token", raise_exception=False),
+		account.get_password(fieldname="refresh_token", raise_exception=False),
 	)
 
 	return google_drive, account
@@ -212,6 +212,7 @@ def upload_system_backup_to_google_drive():
 			google_drive.files().create(body=file_metadata, media_body=media, fields="id").execute()
 		except HttpError as e:
 			send_email(False, "Google Drive", "Google Drive", "email", error_status=e)
+			raise
 
 	set_progress(3, _("Uploading successful."))
 	frappe.db.set_single_value("Google Drive", "last_backup_on", frappe.utils.now_datetime())
