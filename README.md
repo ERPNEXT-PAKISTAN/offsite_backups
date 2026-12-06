@@ -2,13 +2,15 @@
 
 Various apps to backup frappe
 
+Source repository: [ERPNEXT-PAKISTAN/offsite_backups](https://github.com/ERPNEXT-PAKISTAN/offsite_backups).
+
 ### Installation
 
 You can install this app using the [bench](https://github.com/frappe/bench) CLI:
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
+bench get-app --branch develop https://github.com/ERPNEXT-PAKISTAN/offsite_backups.git
 bench install-app offsite_backups
 ```
 
